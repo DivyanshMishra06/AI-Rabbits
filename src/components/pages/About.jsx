@@ -102,6 +102,8 @@ export default function About() {
                     src="/images/about-team-card.jpg"
                     alt="AI Rabbits team"
                     className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/20 to-transparent" />
                   <div className="absolute bottom-4 left-5">
@@ -118,7 +120,7 @@ export default function About() {
                   </div>
                   <div className="grid grid-cols-3 gap-3 border-t border-gray-100 pt-5">
                     {[
-                      { value: '3+', label: 'Years Active' },
+                      { value: '9+', label: 'Years Active' },
                       { value: '50+', label: 'Projects' },
                       { value: '30+', label: 'Clients' },
                     ].map(s => (
@@ -136,7 +138,7 @@ export default function About() {
       </section>
 
       {/* Mission / Vision / Philosophy */}
-      <section className="py-20 bg-white">
+      <section id="mission" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-6">
             {[
@@ -192,6 +194,8 @@ export default function About() {
               src="/images/about-team-banner.jpg"
               alt="AI Rabbits team at work"
               className="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
             />
             <div
               className="absolute inset-0"
@@ -215,7 +219,7 @@ export default function About() {
               {[
                 { v: '50+', l: 'Projects' },
                 { v: '30+', l: 'Clients' },
-                { v: '3+', l: 'Years' },
+                { v: '9+', l: 'Years' },
               ].map((s) => (
                 <div
                   key={s.l}
@@ -279,7 +283,7 @@ export default function About() {
       </section>
 
       {/* Tech grid */}
-      <section ref={techRef} className="py-20 bg-white">
+      <section id="tech-stack" ref={techRef} className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 24 }}

@@ -73,7 +73,7 @@ export default function FAQ() {
             <p className="section-subtitle mb-8">
               Everything you need to know before starting your project. Can't find an answer? Reach out to us directly.
             </p>
-            <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
+            <Link to="/contact" className="btn-accent inline-flex items-center gap-2">
               Ask a Question
             </Link>
           </motion.div>

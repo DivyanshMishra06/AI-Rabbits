@@ -39,6 +39,8 @@ export default function Process() {
             src="/images/process-workflow.jpg"
             alt="AI Rabbits development team at work"
             className="w-full h-full object-cover object-top"
+            loading="lazy"
+            decoding="async"
           />
           <div
             className="absolute inset-0"

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Logo from '../ui/Logo'
 import { FiGithub, FiLinkedin, FiTwitter, FiMail, FiPhone, FiMapPin } from 'react-icons/fi'
 
 const footerLinks = {
@@ -10,10 +11,11 @@ const footerLinks = {
     { label: 'Custom Software',     href: '/services' },
   ],
   Company: [
-    { label: 'Who We Are',  href: '/about' },
-    { label: 'Our Work',    href: '/portfolio' },
-    { label: 'Contact',     href: '/contact' },
-    { label: 'Blog',        href: '#' },
+    { label: 'Who We Are',     href: '/about' },
+    { label: 'Contact Us',     href: '/contact' },
+    { label: 'Privacy Policy', href: '/privacy' },
+    { label: 'Terms of Use',   href: '/terms' },
+    { label: 'Cookie Policy',  href: '/cookies' },
   ],
 }
 
@@ -39,21 +41,8 @@ export default function Footer() {
           {/* Brand column */}
           <div className="lg:col-span-2">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-3 mb-5 group w-fit">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shrink-0 group-hover:opacity-90 transition-opacity duration-200">
-                <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="6.5" y="1" width="3.5" height="9" rx="1.75" fill="white"/>
-                  <rect x="14" y="1" width="3.5" height="9" rx="1.75" fill="white"/>
-                  <circle cx="12" cy="18" r="5.5" fill="white"/>
-                  <circle cx="10" cy="17" r="1.1" fill="#E31837"/>
-                  <circle cx="14" cy="17" r="1.1" fill="#E31837"/>
-                  <ellipse cx="12" cy="20" rx="0.8" ry="0.6" fill="#E31837" opacity="0.7"/>
-                </svg>
-              </div>
-              <div className="leading-none">
-                <p className="font-display font-extrabold text-[15px] text-white tracking-tight">AI RABBITS</p>
-                <p className="text-[9px] font-mono text-brand-400 tracking-[0.15em] uppercase">IT Solutions</p>
-              </div>
+            <Link to="/" className="flex items-center mb-5 group w-fit">
+              <Logo className="h-20 w-auto group-hover:opacity-90 transition-opacity duration-200" light />
             </Link>
 
             <p className="text-gray-500 text-sm leading-relaxed max-w-xs mb-6">
@@ -63,8 +52,8 @@ export default function Footer() {
             {/* Contact */}
             <div className="space-y-3 mb-6">
               {[
-                { icon: FiMail,   href: 'mailto:airabbits@dm.com',    label: 'airabbits@dm.com' },
-                { icon: FiPhone,  href: 'https://wa.me/919876543210', label: '+91 98765 43210' },
+                { icon: FiMail,   href: 'mailto:mishradm9099@gmail.com',    label: 'mishradm9099@gmail.com' },
+                { icon: FiPhone,  href: 'https://wa.me/919236909926', label: '+91 9236909926' },
               ].map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
@@ -127,9 +116,13 @@ export default function Footer() {
           <p className="text-gray-600 text-sm">
             © {year} AI Rabbits. All rights reserved.
           </p>
-          <p className="text-gray-600 text-sm">
-            Built with React &amp; Tailwind CSS
-          </p>
+          <div className="flex items-center gap-4 flex-wrap justify-center">
+            <Link to="/privacy" className="text-gray-600 text-sm hover:text-brand-400 transition-colors">Privacy Policy</Link>
+            <span className="text-gray-700">·</span>
+            <Link to="/terms" className="text-gray-600 text-sm hover:text-brand-400 transition-colors">Terms of Use</Link>
+            <span className="text-gray-700">·</span>
+            <Link to="/cookies" className="text-gray-600 text-sm hover:text-brand-400 transition-colors">Cookie Policy</Link>
+          </div>
         </div>
       </div>
     </footer>

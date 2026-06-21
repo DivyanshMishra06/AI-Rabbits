@@ -35,6 +35,8 @@ export default function WhyChooseMe() {
                 src="/images/why-choose-workspace.jpg"
                 alt="AI Rabbits developer workspace"
                 className="w-full h-48 object-cover"
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute bottom-3 left-4">

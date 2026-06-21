@@ -45,6 +45,8 @@ export default function ClientsStrip() {
               src="/images/clients-team.jpg"
               alt="AI Rabbits team collaboration"
               className="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
             <div className="absolute bottom-6 left-6">

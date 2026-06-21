@@ -79,17 +79,6 @@
     @apply bg-gradient-to-r from-brand-500 to-brand-400 bg-clip-text text-transparent;
   }
 
-  /* ── Primary button — solid red ── */
-  .btn-primary {
-    @apply relative px-6 py-3 font-display font-semibold text-sm rounded-lg overflow-hidden
-           bg-brand-500 text-white hover:bg-brand-600
-           transition-all duration-200 active:scale-95;
-    box-shadow: 0 2px 12px rgba(227, 24, 55, 0.25);
-  }
-  .btn-primary:hover {
-    box-shadow: 0 4px 20px rgba(227, 24, 55, 0.4);
-  }
-
   /* ── Secondary button — outlined red ── */
   .btn-secondary {
     @apply px-6 py-3 font-display font-semibold text-sm rounded-lg

@@ -52,32 +52,7 @@ export default {
           gray:  '#E5E7EB',
         },
       },
-      animation: {
-        'float':      'float 6s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4,0,0.6,1) infinite',
-        'shimmer':    'shimmer 2.5s linear infinite',
-        'marquee':    'marquee 28s linear infinite',
-        'slide-up':   'slide-up 0.5s ease-out forwards',
-      },
-      keyframes: {
-        float: {
-          '0%,100%': { transform: 'translateY(0px)' },
-          '50%':     { transform: 'translateY(-16px)' },
-        },
-        shimmer: {
-          '0%':   { transform: 'translateX(-150%) skewX(-12deg)' },
-          '100%': { transform: 'translateX(350%) skewX(-12deg)' },
-        },
-        marquee: {
-          '0%':   { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
-        'slide-up': {
-          '0%':   { opacity: '0', transform: 'translateY(16px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-      },
-      backgroundSize: {
+backgroundSize: {
         '300%': '300%',
         '400%': '400%',
       },

@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { FiMail, FiPhone, FiMapPin, FiSend, FiCheck, FiGithub, FiLinkedin, FiTwitter } from 'react-icons/fi'
@@ -11,8 +12,12 @@ const projectTypes = [
 ]
 
 const budgets = [
-  'Under ₹15,000', '₹15,000 – ₹30,000', '₹30,000 – ₹60,000',
-  '₹60,000 – ₹1,00,000', 'Above ₹1,00,000', "Let's Discuss",
+  '< $600',
+  '$600 – $2,500',
+  '$2,500 – $6,000',
+  '$6,000 – $12,000',
+  '$12,000+',
+  "Let's Discuss",
 ]
 
 export default function Contact() {
@@ -40,9 +45,32 @@ export default function Contact() {
     const errs = validate()
     if (Object.keys(errs).length) { setErrors(errs); return }
     setSubmitting(true)
-    await new Promise(r => setTimeout(r, 1500))
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+          subject: `New Inquiry from ${form.name} — AI Rabbits`,
+          from_name: form.name,
+          email: form.email,
+          phone: form.phone || 'Not provided',
+          company: form.company || 'Not provided',
+          project_type: form.projectType || 'Not specified',
+          budget: form.budget || 'Not specified',
+          message: form.message,
+        }),
+      })
+      const data = await res.json()
+      if (data.success) {
+        setSubmitted(true)
+      } else {
+        alert('Something went wrong. Please try again.')
+      }
+    } catch {
+      alert('Network error. Please check your connection and try again.')
+    }
     setSubmitting(false)
-    setSubmitted(true)
   }
 
   const handleChange = (field, value) => {
@@ -55,27 +83,26 @@ export default function Contact() {
 
   return (
     <PageWrapper>
-      {/* Hero */}
-      <section className="relative pt-36 pb-16 overflow-hidden bg-[#F4F6F9] lg:pt-[calc(9rem+28px)]">
-        <div className="absolute inset-x-0 bottom-0 section-divider-light" />
+      {/* Single unified section — heading + form visible on first load */}
+      <section ref={ref} className="min-h-screen bg-white pt-32 pb-20 lg:pt-[calc(9rem+28px)] flex items-center">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
-            <span className="tag mb-5 inline-block">Get In Touch</span>
-            <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-gray-900 mb-6 leading-tight">
+          {/* Heading */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center mb-10"
+          >
+            <span className="tag mb-4 inline-block">Get In Touch</span>
+            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-gray-900 mb-3 leading-tight">
               Let's Build Something{' '}
               <span className="gradient-text">Amazing</span>
             </h1>
-            <p className="text-gray-600 text-xl max-w-2xl mx-auto">
-              Have a project in mind? We'd love to hear about it. Send us a message and our team will get back to you within 24 hours.
+            <p className="text-gray-500 text-base max-w-xl mx-auto">
+              Have a project in mind? Send us a message and we'll get back to you within 24 hours.
             </p>
           </motion.div>
-        </div>
-      </section>
 
-      {/* Main content */}
-      <section ref={ref} className="pb-24 pt-12 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-3 gap-10">
             {/* Contact info */}
             <motion.div
@@ -88,20 +115,20 @@ export default function Contact() {
                 {
                   icon: <FiMail className="w-5 h-5 text-brand-500" />,
                   label: 'Email',
-                  value: 'divyansh@ai.com',
-                  href: 'mailto:divyansh@ai.com',
+                  value: 'mishradm9099@gmail.com',
+                  href: 'mailto:mishradm9099@gmail.com',
                 },
                 {
                   icon: <FaWhatsapp className="w-5 h-5 text-emerald-600" />,
                   label: 'WhatsApp',
-                  value: '+91 98765 43210',
-                  href: 'https://wa.me/919876543210',
+                  value: '+91 92369 09926',
+                  href: 'https://wa.me/919236909926',
                 },
                 {
                   icon: <FiPhone className="w-5 h-5 text-purple-600" />,
                   label: 'Phone',
-                  value: '+91 98765 43210',
-                  href: 'tel:+919876543210',
+                  value: '+91 92369 09926',
+                  href: 'tel:+919236909926',
                 },
                 {
                   icon: <FiMapPin className="w-5 h-5 text-orange-600" />,
@@ -195,8 +222,9 @@ export default function Contact() {
                 <form onSubmit={handleSubmit} className="glass-card p-7 space-y-5 shadow-sm">
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-gray-700 text-xs font-mono mb-1.5">Full Name *</label>
+                      <label htmlFor="name" className="block text-gray-700 text-xs font-mono mb-1.5">Full Name *</label>
                       <input
+                        id="name"
                         type="text"
                         placeholder="John Doe"
                         value={form.name}
@@ -206,8 +234,9 @@ export default function Contact() {
                       {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                     </div>
                     <div>
-                      <label className="block text-gray-700 text-xs font-mono mb-1.5">Email Address *</label>
+                      <label htmlFor="email" className="block text-gray-700 text-xs font-mono mb-1.5">Email Address *</label>
                       <input
+                        id="email"
                         type="email"
                         placeholder="john@company.com"
                         value={form.email}
@@ -220,18 +249,20 @@ export default function Contact() {
 
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-gray-700 text-xs font-mono mb-1.5">Phone Number</label>
+                      <label htmlFor="phone" className="block text-gray-700 text-xs font-mono mb-1.5">Phone Number</label>
                       <input
+                        id="phone"
                         type="tel"
-                        placeholder="+91 98765 43210"
+                        placeholder="+91 92369 09926"
                         value={form.phone}
                         onChange={e => handleChange('phone', e.target.value)}
                         className={inputClass('phone')}
                       />
                     </div>
                     <div>
-                      <label className="block text-gray-700 text-xs font-mono mb-1.5">Company Name</label>
+                      <label htmlFor="company" className="block text-gray-700 text-xs font-mono mb-1.5">Company Name</label>
                       <input
+                        id="company"
                         type="text"
                         placeholder="Your Company"
                         value={form.company}
@@ -243,8 +274,9 @@ export default function Contact() {
 
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-gray-700 text-xs font-mono mb-1.5">Project Type</label>
+                      <label htmlFor="projectType" className="block text-gray-700 text-xs font-mono mb-1.5">Project Type</label>
                       <select
+                        id="projectType"
                         value={form.projectType}
                         onChange={e => handleChange('projectType', e.target.value)}
                         className={`${inputClass('projectType')} appearance-none`}
@@ -254,8 +286,9 @@ export default function Contact() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-gray-700 text-xs font-mono mb-1.5">Budget Range</label>
+                      <label htmlFor="budget" className="block text-gray-700 text-xs font-mono mb-1.5">Budget Range</label>
                       <select
+                        id="budget"
                         value={form.budget}
                         onChange={e => handleChange('budget', e.target.value)}
                         className={`${inputClass('budget')} appearance-none`}
@@ -267,8 +300,9 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="block text-gray-700 text-xs font-mono mb-1.5">Project Details *</label>
+                    <label htmlFor="message" className="block text-gray-700 text-xs font-mono mb-1.5">Project Details *</label>
                     <textarea
+                      id="message"
                       rows={5}
                       placeholder="Tell us about your project — what you want to build, your goals, timeline, and any specific requirements..."
                       value={form.message}
@@ -301,7 +335,11 @@ export default function Contact() {
                   </button>
 
                   <p className="text-gray-400 text-xs text-center">
-                    By submitting, you agree that we may contact you about your project. No spam, ever.
+                    By submitting, you agree that we may contact you about your project per our{' '}
+                    <Link to="/privacy" className="underline hover:text-brand-500 transition-colors">
+                      Privacy Policy
+                    </Link>
+                    . No spam, ever.
                   </p>
                 </form>
               )}
@@ -312,3 +350,4 @@ export default function Contact() {
     </PageWrapper>
   )
 }
+

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import Logo from './Logo'
 
 export default function LoadingScreen() {
   return (
@@ -14,19 +15,8 @@ export default function LoadingScreen() {
         transition={{ duration: 0.4 }}
         className="relative flex flex-col items-center gap-6"
       >
-        {/* Logo mark */}
-        <div className="w-14 h-14 rounded-xl bg-brand-500 flex items-center justify-center shadow-lg shadow-brand-500/30">
-          <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7 text-white" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 2L2 7l10 5 10-5-10-5z" />
-            <path d="M2 17l10 5 10-5" />
-            <path d="M2 12l10 5 10-5" />
-          </svg>
-        </div>
-
-        <div className="text-center">
-          <h1 className="font-display font-extrabold text-xl text-gray-900 tracking-tight">AI RABBITS</h1>
-          <p className="text-brand-500 text-xs font-mono mt-1 tracking-[0.15em] uppercase">IT Solutions</p>
-        </div>
+        {/* Logo */}
+        <Logo className="h-48 w-auto" />
 
         {/* Loading bar */}
         <div className="w-40 h-0.5 bg-gray-200 rounded-full overflow-hidden">

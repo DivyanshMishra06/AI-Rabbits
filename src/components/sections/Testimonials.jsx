@@ -79,7 +79,7 @@ export default function Testimonials() {
                 <div className="flex items-center gap-4">
                   <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-gray-200 shadow-sm">
                     {t.avatarImg ? (
-                      <img src={t.avatarImg} alt={t.name} className="w-full h-full object-cover" />
+                      <img src={t.avatarImg} alt={t.name} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                     ) : (
                       <div className={`w-full h-full bg-gradient-to-br ${t.avatarColor} flex items-center justify-center text-white font-display font-bold text-sm`}>
                         {t.avatar}

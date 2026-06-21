@@ -22,6 +22,8 @@ export default function CTA() {
           src="/images/cta-office.jpg"
           alt=""
           className="w-full h-full object-cover"
+          loading="lazy"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-[#0A0A0F]/90" />
       </div>
@@ -60,13 +62,6 @@ export default function CTA() {
             <Link to="/contact" className="btn-accent flex items-center gap-2.5 px-8 py-4 text-base shadow-lg shadow-brand-500/25">
               <FiCalendar className="w-5 h-5" />
               Book Free Consultation
-            </Link>
-            <Link
-              to="/portfolio"
-              className="flex items-center gap-2.5 px-8 py-4 text-base font-display font-semibold rounded-lg border border-white/20 text-white hover:bg-white/8 hover:border-white/35 transition-all duration-200"
-            >
-              View Our Work
-              <FiArrowRight className="w-5 h-5" />
             </Link>
           </div>
 

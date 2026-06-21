@@ -2,12 +2,12 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
-import { FiMonitor, FiCode, FiShoppingBag, FiLayers, FiCpu, FiTool, FiArrowRight, FiCheck } from 'react-icons/fi'
+import { FiMonitor, FiCode, FiShoppingBag, FiLayers, FiCpu, FiTool, FiUserPlus, FiArrowRight, FiCheck } from 'react-icons/fi'
 import PageWrapper from '../ui/PageWrapper'
 import CTA from '../sections/CTA'
 import { services } from '../../data'
 
-const iconMap = { FiMonitor, FiCode, FiShoppingBag, FiLayers, FiCpu, FiTool }
+const iconMap = { FiMonitor, FiCode, FiShoppingBag, FiLayers, FiCpu, FiTool, FiUserPlus }
 
 function ServiceCard({ service, index }) {
   const ref = useRef(null)
@@ -38,10 +38,6 @@ function ServiceCard({ service, index }) {
                 </span>
               )}
             </div>
-          </div>
-          <div className="text-right">
-            <span className="text-gray-400 text-xs font-mono uppercase tracking-wider">Starting at</span>
-            <p className="font-display font-bold text-2xl text-brand-500">{service.startingPrice}</p>
           </div>
         </div>
 

@@ -75,6 +75,8 @@ export default function ServicesSection() {
                     src={service.image}
                     alt={service.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/60" />
                   <div className="absolute bottom-3 left-4">
@@ -109,11 +111,7 @@ export default function ServicesSection() {
                     ))}
                   </ul>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                    <div>
-                      <p className="text-gray-400 text-[10px] font-mono uppercase tracking-wider">Starting at</p>
-                      <p className="text-brand-500 font-display font-bold text-sm mt-0.5">{service.startingPrice}</p>
-                    </div>
+                  <div className="flex items-center justify-end pt-4 border-t border-gray-100">
                     <Link to="/services" className="flex items-center gap-1 text-xs font-medium text-brand-500 hover:text-brand-600 transition-colors group/link">
                       Learn more
                       <FiArrowRight className="w-3 h-3 group-hover/link:translate-x-0.5 transition-transform" />

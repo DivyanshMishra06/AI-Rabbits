@@ -18,7 +18,7 @@ const stats = [
   { value: '50+',   label: 'Projects Delivered' },
   { value: '30+',   label: 'Clients Worldwide' },
   { value: '99.9%', label: 'Uptime SLA' },
-  { value: '3+',    label: 'Years of Excellence' },
+  { value: '9+',    label: 'Years of Excellence' },
 ]
 
 export default function Hero() {
@@ -94,7 +94,7 @@ export default function Hero() {
         style={{ background: 'radial-gradient(ellipse at 90% 50%, rgba(227,24,55,0.07) 0%, transparent 65%)' }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-20 w-full">
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
 
           {/* ── Left content ── */}
@@ -165,12 +165,6 @@ export default function Hero() {
                 Start a Project
                 <FiArrowRight className="w-4 h-4" />
               </Link>
-              <Link
-                to="/portfolio"
-                className="px-7 py-3.5 text-base font-display font-semibold rounded-lg border border-white/20 text-white hover:bg-white/8 hover:border-white/35 transition-all duration-200 flex items-center gap-2"
-              >
-                View Our Work
-              </Link>
             </motion.div>
 
             {/* Tech marquee */}
@@ -202,7 +196,7 @@ export default function Hero() {
             initial={{ opacity: 0, x: 32 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative min-w-0"
+            className="relative min-w-0 pb-10"
           >
             {/* Main card */}
             <div
@@ -215,7 +209,7 @@ export default function Hero() {
                   <p className="text-gray-500 text-[11px] font-mono uppercase tracking-wider mb-1">
                     Project Dashboard
                   </p>
-                  <p className="text-white font-display font-bold text-base">AI Rabbits · 2025</p>
+                  <p className="text-white font-display font-bold text-base">AI Rabbits · 2026</p>
                 </div>
                 <span className="flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -248,7 +242,7 @@ export default function Hero() {
                 <div className="flex items-center justify-between mb-3">
                   <div>
                     <p className="text-gray-500 text-[10px] font-mono uppercase tracking-wider">Revenue Generated for Clients</p>
-                    <p className="text-white font-display font-bold text-xl mt-0.5">₹12.4 Cr+</p>
+                    <p className="text-white font-display font-bold text-xl mt-0.5">$1.5M+</p>
                   </div>
                   <span className="text-emerald-400 text-xs font-mono">+34% YoY</span>
                 </div>
