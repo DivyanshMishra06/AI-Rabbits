@@ -52,7 +52,7 @@ export default function Footer() {
             {/* Contact */}
             <div className="space-y-3 mb-6">
               {[
-                { icon: FiMail,   href: 'mailto:mishradm9099@gmail.com',    label: 'mishradm9099@gmail.com' },
+                { icon: FiMail,   href: 'mailto:Divyansh.mishra@airabbitstech.com',    label: 'Divyansh.mishra@airabbitstech.com' },
                 { icon: FiPhone,  href: 'https://wa.me/919236909926', label: '+91 9236909926' },
               ].map(({ icon: Icon, href, label }) => (
                 <a

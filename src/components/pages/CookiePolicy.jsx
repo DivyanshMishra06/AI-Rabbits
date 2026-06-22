@@ -32,7 +32,7 @@ const sections = [
   },
   {
     title: 'Contact',
-    body: 'If you have any questions about our use of cookies, please contact us at mishradm9099@gmail.com or via the contact form on this site.',
+    body: 'If you have any questions about our use of cookies, please contact us at Divyansh.mishra@airabbitstech.com or via the contact form on this site.',
   },
 ]
 

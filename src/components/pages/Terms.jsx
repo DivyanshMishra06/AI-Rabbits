@@ -44,7 +44,7 @@ const sections = [
   },
   {
     title: 'Contact',
-    body: 'Questions about these Terms of Use can be sent to mishradm9099@gmail.com or via the contact form on this site.',
+    body: 'Questions about these Terms of Use can be sent to Divyansh.mishra@airabbitstech.com or via the contact form on this site.',
   },
 ]
 

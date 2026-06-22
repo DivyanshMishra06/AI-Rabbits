@@ -83,7 +83,7 @@ export default function Navbar() {
               <FiPhone className="w-3 h-3" />
               +91 9236909926
             </a>
-            <a href="mailto:mishradm9099@gmail.com" className="hover:text-white transition-colors">mishradm9099@gmail.com</a>
+            <a href="mailto:Divyansh.mishra@airabbitstech.com" className="hover:text-white transition-colors">Divyansh.mishra@airabbitstech.com</a>
           </div>
         </div>
       </div>

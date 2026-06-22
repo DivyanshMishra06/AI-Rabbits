@@ -24,7 +24,7 @@ const sections = [
   },
   {
     title: 'Your Rights',
-    body: 'You have the right to access, correct, or delete any personal information we hold about you. To exercise these rights, email us at mishradm9099@gmail.com and we will respond within 7 business days.',
+    body: 'You have the right to access, correct, or delete any personal information we hold about you. To exercise these rights, email us at Divyansh.mishra@airabbitstech.com and we will respond within 7 business days.',
   },
   {
     title: 'Cookies',
@@ -36,7 +36,7 @@ const sections = [
   },
   {
     title: 'Contact',
-    body: 'If you have questions about this policy, contact us at mishradm9099@gmail.com or via the contact form on this site.',
+    body: 'If you have questions about this policy, contact us at Divyansh.mishra@airabbitstech.com or via the contact form on this site.',
   },
 ]
 

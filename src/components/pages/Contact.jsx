@@ -115,8 +115,8 @@ export default function Contact() {
                 {
                   icon: <FiMail className="w-5 h-5 text-brand-500" />,
                   label: 'Email',
-                  value: 'mishradm9099@gmail.com',
-                  href: 'mailto:mishradm9099@gmail.com',
+                  value: 'Divyansh.mishra@airabbitstech.com',
+                  href: 'mailto:Divyansh.mishra@airabbitstech.com',
                 },
                 {
                   icon: <FaWhatsapp className="w-5 h-5 text-emerald-600" />,
